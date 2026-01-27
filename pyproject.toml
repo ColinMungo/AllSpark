@@ -1,11 +1,11 @@
 [project]
-name = "placeholder_project_name"
+name = "AllSpark"
 version = "0.0.1"
-description = "Your project description here"
+description = "Blender plugin which outputs 3D-printable transforming robots from a source model."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Your Name", email = "you@example.com" }]
+authors = [{ name = "Colin Watts", email = "colinwatts2510@gmail.com" }]
 dependencies = [
   # dependencies go here
 ]
