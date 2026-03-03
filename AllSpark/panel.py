@@ -1,16 +1,19 @@
 import bpy
 
+# Import new operator
+
+
 class ALLSPARK_PT_panel(bpy.types.Panel):
     bl_label = "AllSpark"
     bl_idname = "ALLSPARK_PT_panel"
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
     bl_category = "AllSpark"
 
     # Only display if in object mode, not edit mode
     @classmethod
     def poll(cls, context):
-        return context.mode == 'OBJECT'
+        return context.mode == "OBJECT"
 
     def draw(self, context):
         layout = self.layout
@@ -19,18 +22,22 @@ class ALLSPARK_PT_panel(bpy.types.Panel):
         # First button: Say Hello
         layout.operator("hello.world")
 
-        # Second button: Refresh hierarchy
-        layout.operator("hello.refresh_hierarchy")
+        # Spawn instance from control section in model JSON
+        layout.operator("hello.spawn_instance", text="Spawn Instance")
 
-        # Display hierarchy text if it exists
-        if hasattr(scene, "hierarchy_text"):
-            for line in scene.hierarchy_text.splitlines():
-                layout.label(text=line)
-        
-        # Third button: Duplicate selected
-        layout.operator("hello.duplicate")
+        # DEBUG - seems to be greying out and disabling all buttons
+        # Transformify Button
+        selected = context.active_object
+        enable_transformify = False
 
-        # Spawn cube
-        layout.separator()
-        layout.operator("hello.spawn_cube", icon='MESH_CUBE')
-        layout.operator("hello.boolean_difference", icon='MOD_BOOLEAN')
+        if selected:
+            obj = selected
+            while obj:
+                if obj.get("role") == "model_root":
+                    enable_transformify = True
+                    break
+                obj = obj.parent
+
+        row = layout.row()
+        row.enabled = enable_transformify
+        row.operator("hello.transformify", text="Transformify")

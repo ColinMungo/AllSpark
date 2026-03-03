@@ -1,10 +1,11 @@
 # model_checker.py
-import os
 import json
+import os
 import time
 
 # Base folder for all models
 BASE_MODELS_PATH = os.path.join(os.path.dirname(__file__), "models")
+
 
 def check_model(model_name):
     """
