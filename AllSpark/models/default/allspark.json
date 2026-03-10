@@ -1,0 +1,80 @@
+{
+  "version": 0.1,
+  "model_name": "default",
+  "controls": [
+    {
+      "src": "ctrl_BoundingBox",
+      "name": "ctrl_BoundingBox",
+      "instructions": [
+        "Scale to match chassis width (exclude wheels).",
+        "Align bottom face with underside of chassis.",
+        "Align top face with roof.",
+        "Ensure box is centered on vehicle."
+      ]
+    }
+  ],
+    "operations": [
+        {
+            "_comment": "Spawn the main cube. A test operation.",
+            "type": "spawn",
+            "src": "cut_MainCube",
+            "name": "1stSpawnedCube"
+        },
+
+        {
+            "_comment": "Spawn another copy of the main cube.",
+            "type": "spawn",
+            "src" : "cut_MainCube",
+            "name" : "2ndSpawnedCube"
+        },
+
+        {
+            "_comment": "Spawn yet another copy of the main cube.",
+            "type" : "spawn",
+            "src" : "cut_MainCube",
+            "name" : "3rdSpawnedCube"
+        },
+
+        {
+            "_comment": "Spawn a further copy of the main cube.",
+            "type" : "spawn",
+            "src" : "cut_MainCube",
+            "name" : "4thSpawnedCube"
+        },
+
+        {
+            "_comment": "Delete the 2nd and 3rd cube. Targets must be a list.",
+            "type": "delete",
+            "targets": ["2ndSpawnedCube", "3rdSpawnedCube"]
+        },
+        {
+            "_comment": "Transform operation. Alignment test.",
+            "_comment2": "Translate 1stSpawnedCube so that its lower Z bound",
+            "_comment3": "is equal to ctrl_BoundingBox_Working's upper Z bound.",
+            "type": "transform",
+            "mode": "align",
+            "target": "1stSpawnedCube",
+            "target_anchor": "-Z",
+            "reference": "ctrl_BoundingBox_Working",
+            "reference_anchor": "+Z"
+        },
+        {
+            "_comment": "As above, align 1stSpawnedCube so that its lower Y bound",
+            "_comment2": "is equal to ctrl_BoundingBox_Working's upper Y bound.",
+            "_comment3": "Test to see if offsets are working.",
+            "type": "transform",
+            "mode": "align",
+            "target": "1stSpawnedCube",
+            "target_anchor": "-Y",
+            "reference": "ctrl_BoundingBox_Working",
+            "reference_anchor": "+Y",
+            "offset": {
+                "reference": "ctrl_BoundingBox_Working",
+                "dimension": "z",
+                "factor": 0.2
+            }
+        }
+
+
+    ]
+}

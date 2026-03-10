@@ -1,6 +1,5 @@
-# PythonProjectTemplate
-Template for Python projects
-
+# AllSpark
+Blender addon to generate 3D-printable transforming robots from source vehicle meshes.
 
 ### Development setup
 
