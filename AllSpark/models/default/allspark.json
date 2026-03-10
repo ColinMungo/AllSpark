@@ -68,11 +68,22 @@
             "target_anchor": "-Y",
             "reference": "ctrl_BoundingBox_Working",
             "reference_anchor": "+Y",
-            "offset": {
+            "_comment4": "Offsets live in a list. The dimension is inherited from target_anchor",
+            "_comment5": "Can also use BlenderUnits for absolute offsets. 1 BU = 1m",
+            "_comment6": "Note: 'value', NOT 'factor'",
+            "offset": [
+                {
                 "reference": "ctrl_BoundingBox_Working",
-                "dimension": "z",
+                "dimension": "Y",
                 "factor": 0.2
-            }
+                },
+                {
+                "reference": "BlenderUnits",
+                "dimension": "X",
+                "value": 0.01
+                }
+        ]
+
         }
 
 
